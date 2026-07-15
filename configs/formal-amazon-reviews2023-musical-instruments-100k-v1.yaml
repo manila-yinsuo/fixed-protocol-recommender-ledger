@@ -1,0 +1,59 @@
+project: recsys-protocol-study
+stage: formal-v1-amazon-musical-instruments-100k
+
+dataset:
+  name: amazon-reviews2023-musical-instruments-100k-formal-v1
+  raw_dir: data_raw/amazon-reviews-2023
+  processed_dir: data_processed/amazon-reviews-2023
+  interaction_file: Musical_Instruments_5core.csv
+  fields:
+    user_id: user_id
+    item_id: parent_asin
+    rating: rating
+    timestamp: timestamp
+
+filtering:
+  min_user_interactions: 5
+  min_item_interactions: 5
+  implicit_threshold: 4.0
+
+splits:
+  - random
+  - leave_one_out
+  - temporal
+
+negative_sampling:
+  - uniform
+
+baselines:
+  - popularity
+  - itemknn
+  - bpr_mf
+  - lightgcn
+
+metrics:
+  - recall@20
+  - ndcg@20
+  - mrr@20
+  - train_seconds
+  - eval_seconds
+
+seeds:
+  - 20260708
+  - 20260709
+  - 20260710
+
+runtime:
+  top_k: 20
+  max_interactions: 100000
+  max_eval_users: 500
+  itemknn_neighbors: 50
+  bpr_factors: 32
+  bpr_epochs: 3
+  bpr_learning_rate: 0.01
+  bpr_regularization: 0.001
+  lightgcn_factors: 32
+  lightgcn_layers: 2
+  lightgcn_epochs: 2
+  lightgcn_learning_rate: 0.01
+  lightgcn_regularization: 0.001

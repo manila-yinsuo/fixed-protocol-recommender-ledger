@@ -1,0 +1,14 @@
+| dataset                         | split_protocol | model    | n_paired_seeds | low_budget_mean_ndcg_at_20 | high_budget_mean_ndcg_at_20 | mean_delta | min_delta | max_delta | high_above_low_all_seeds |
+| ------------------------------- | -------------- | -------- | -------------- | -------------------------- | --------------------------- | ---------- | --------- | --------- | ------------------------ |
+| movielens-25m-500k              | leave_one_out  | bpr_mf   | 3              | 0.034992                   | 0.040932                    | 0.005939   | 0.001809  | 0.008288  | True                     |
+| movielens-25m-500k              | leave_one_out  | lightgcn | 3              | 0.028596                   | 0.036181                    | 0.007585   | 0.004620  | 0.009254  | True                     |
+| movielens-25m-500k              | random         | bpr_mf   | 3              | 0.092517                   | 0.115408                    | 0.022891   | -0.000051 | 0.038464  | False                    |
+| movielens-25m-500k              | random         | lightgcn | 3              | 0.087131                   | 0.113954                    | 0.026823   | 0.020828  | 0.035184  | True                     |
+| movielens-25m-500k              | temporal       | bpr_mf   | 3              | 0.058637                   | 0.065070                    | 0.006433   | 0.005529  | 0.006938  | True                     |
+| movielens-25m-500k              | temporal       | lightgcn | 3              | 0.051396                   | 0.064020                    | 0.012624   | 0.011456  | 0.013319  | True                     |
+| amazon-musical-instruments-100k | leave_one_out  | bpr_mf   | 3              | 0.004252                   | 0.019217                    | 0.014965   | 0.012769  | 0.018661  | True                     |
+| amazon-musical-instruments-100k | leave_one_out  | lightgcn | 3              | 0.041349                   | 0.048491                    | 0.007142   | 0.006413  | 0.008086  | True                     |
+| amazon-musical-instruments-100k | random         | bpr_mf   | 3              | 0.005758                   | 0.023920                    | 0.018162   | 0.015488  | 0.021113  | True                     |
+| amazon-musical-instruments-100k | random         | lightgcn | 3              | 0.048844                   | 0.057505                    | 0.008662   | 0.002505  | 0.013406  | True                     |
+| amazon-musical-instruments-100k | temporal       | bpr_mf   | 3              | 0.003273                   | 0.020572                    | 0.017299   | 0.015822  | 0.019522  | True                     |
+| amazon-musical-instruments-100k | temporal       | lightgcn | 3              | 0.039216                   | 0.052233                    | 0.013018   | 0.009800  | 0.017997  | True                     |

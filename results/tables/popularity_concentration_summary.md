@@ -1,0 +1,4 @@
+| dataset                                               | items | interactions | item_count_gini | top_1pct_share | top_5pct_share | top_10pct_share | mean_interactions_per_item | median_interactions_per_item |
+| ----------------------------------------------------- | ----- | ------------ | --------------- | -------------- | -------------- | --------------- | -------------------------- | ---------------------------- |
+| amazon-reviews2023-musical-instruments-100k-formal-v1 | 2578  | 33692        | 0.448635        | 0.126825       | 0.292325       | 0.399650        | 13.069046                  | 8.000000                     |
+| movielens-25m-500k-formal-v1                          | 4830  | 240248       | 0.668430        | 0.154607       | 0.397398       | 0.549249        | 49.740787                  | 16.000000                    |

@@ -1,0 +1,59 @@
+project: recsys-protocol-study
+stage: formal-v1-500k
+
+dataset:
+  name: movielens-25m-500k-formal-v1
+  raw_dir: data_raw/ml-25m
+  processed_dir: data_processed/ml-25m
+  interaction_file: ratings.csv
+  fields:
+    user_id: userId
+    item_id: movieId
+    rating: rating
+    timestamp: timestamp
+
+filtering:
+  min_user_interactions: 5
+  min_item_interactions: 5
+  implicit_threshold: 4.0
+
+splits:
+  - random
+  - leave_one_out
+  - temporal
+
+negative_sampling:
+  - uniform
+
+baselines:
+  - popularity
+  - itemknn
+  - bpr_mf
+  - lightgcn
+
+metrics:
+  - recall@20
+  - ndcg@20
+  - mrr@20
+  - train_seconds
+  - eval_seconds
+
+seeds:
+  - 20260708
+  - 20260709
+  - 20260710
+
+runtime:
+  top_k: 20
+  max_interactions: 500000
+  max_eval_users: 500
+  itemknn_neighbors: 50
+  bpr_factors: 32
+  bpr_epochs: 3
+  bpr_learning_rate: 0.01
+  bpr_regularization: 0.001
+  lightgcn_factors: 32
+  lightgcn_layers: 2
+  lightgcn_epochs: 2
+  lightgcn_learning_rate: 0.01
+  lightgcn_regularization: 0.001

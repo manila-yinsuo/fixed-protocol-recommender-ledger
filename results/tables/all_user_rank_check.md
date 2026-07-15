@@ -1,0 +1,8 @@
+| dataset                         | split_protocol | winner   | winner_mean_ndcg_at_20 | runner_up  | runner_up_mean_ndcg_at_20 | winner_margin | itemknn_rank | ranking                                  |
+| ------------------------------- | -------------- | -------- | ---------------------- | ---------- | ------------------------- | ------------- | ------------ | ---------------------------------------- |
+| movielens-25m-500k              | leave_one_out  | itemknn  | 0.053041               | bpr_mf     | 0.044206                  | 0.008835      | 1            | itemknn > bpr_mf > lightgcn > popularity |
+| movielens-25m-500k              | random         | itemknn  | 0.125374               | bpr_mf     | 0.107633                  | 0.017741      | 1            | itemknn > bpr_mf > lightgcn > popularity |
+| movielens-25m-500k              | temporal       | itemknn  | 0.076199               | bpr_mf     | 0.067399                  | 0.008800      | 1            | itemknn > bpr_mf > lightgcn > popularity |
+| amazon-musical-instruments-100k | leave_one_out  | lightgcn | 0.046758               | popularity | 0.043623                  | 0.003135      | 4            | lightgcn > popularity > bpr_mf > itemknn |
+| amazon-musical-instruments-100k | random         | lightgcn | 0.054850               | popularity | 0.048985                  | 0.005866      | 4            | lightgcn > popularity > bpr_mf > itemknn |
+| amazon-musical-instruments-100k | temporal       | lightgcn | 0.049714               | popularity | 0.046345                  | 0.003370      | 4            | lightgcn > popularity > bpr_mf > itemknn |

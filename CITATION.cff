@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated manuscript."
+title: "Fixed-Protocol Recommender Evaluation Ledger"
+type: software
+version: 0.1.0
+date-released: 2026-07-15
+license: MIT
+repository-code: "https://github.com/manila-yinsuo/fixed-protocol-recommender-ledger"
+url: "https://github.com/manila-yinsuo/fixed-protocol-recommender-ledger/releases/tag/v0.1.0"
+authors:
+  - family-names: Li
+    given-names: Yinsuo
+  - family-names: Chen
+    given-names: Man

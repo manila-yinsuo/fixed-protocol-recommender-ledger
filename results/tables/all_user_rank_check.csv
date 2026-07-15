@@ -1,0 +1,7 @@
+dataset,split_protocol,winner,winner_mean_ndcg_at_20,runner_up,runner_up_mean_ndcg_at_20,winner_margin,itemknn_rank,ranking
+movielens-25m-500k,leave_one_out,itemknn,0.0530412077993849,bpr_mf,0.0442059158261213,0.008835291973263597,1,itemknn > bpr_mf > lightgcn > popularity
+movielens-25m-500k,random,itemknn,0.1253737167407445,bpr_mf,0.10763266844706239,0.017741048293682102,1,itemknn > bpr_mf > lightgcn > popularity
+movielens-25m-500k,temporal,itemknn,0.0761992245414461,bpr_mf,0.06739889392959404,0.008800330611852064,1,itemknn > bpr_mf > lightgcn > popularity
+amazon-musical-instruments-100k,leave_one_out,lightgcn,0.04675758273537927,popularity,0.0436228647569511,0.003134717978428167,4,lightgcn > popularity > bpr_mf > itemknn
+amazon-musical-instruments-100k,random,lightgcn,0.05485023839733046,popularity,0.04898459004721117,0.005865648350119296,4,lightgcn > popularity > bpr_mf > itemknn
+amazon-musical-instruments-100k,temporal,lightgcn,0.049714360154453664,popularity,0.0463448215957759,0.003369538558677762,4,lightgcn > popularity > bpr_mf > itemknn

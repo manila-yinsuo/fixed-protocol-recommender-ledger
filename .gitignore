@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+*.tfevents.*
+
+data_raw/*
+!data_raw/README.md
+data_processed/*
+!data_processed/README.md
+results/raw/*
+!results/raw/README.md
