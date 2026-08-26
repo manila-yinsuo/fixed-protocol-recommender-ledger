@@ -2,6 +2,10 @@
 
 Raw datasets are not included in this candidate. Download them from the source projects and keep them under the ignored `data_raw/` directory.
 
+The hashes below were already recorded in the Git-tracked 2026-07-10 review
+archive identified in `SOURCE-SNAPSHOT.md`; they were not first calculated for
+this candidate.
+
 ## MovieLens 25M
 
 Source: <https://grouplens.org/datasets/movielens/25m/>

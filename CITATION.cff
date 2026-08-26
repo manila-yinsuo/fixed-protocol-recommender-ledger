@@ -2,13 +2,22 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the associated manuscript."
 title: "Fixed-Protocol Recommender Evaluation Ledger"
 type: software
-version: 0.1.0
-date-released: 2026-07-15
+version: 0.2.0
 license: MIT
 repository-code: "https://github.com/manila-yinsuo/fixed-protocol-recommender-ledger"
-url: "https://github.com/manila-yinsuo/fixed-protocol-recommender-ledger/releases/tag/v0.1.0"
+url: "https://github.com/manila-yinsuo/fixed-protocol-recommender-ledger"
 authors:
   - family-names: Li
     given-names: Yinsuo
+    orcid: "https://orcid.org/0009-0000-7102-6580"
+    affiliation: "Jitang College of North China University of Science and Technology; Graduate School, University of the East"
   - family-names: Chen
     given-names: Man
+    orcid: "https://orcid.org/0009-0008-9668-9071"
+    affiliation: "Jitang College of North China University of Science and Technology; Graduate School, University of the East"
+keywords:
+  - recommender systems
+  - evaluation protocol
+  - reproducibility
+  - offline evaluation
+  - audit trail

@@ -14,7 +14,7 @@ from recsys_smoke.pipeline import run  # noqa: E402
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run recommender smoke experiment.")
-    parser.add_argument("--config", default=PROJECT_ROOT / "configs" / "formal-movielens25m-500k-v1.yaml")
+    parser.add_argument("--config", default=PROJECT_ROOT / "configs" / "smoke-movielens25m.yaml")
     args = parser.parse_args()
 
     results = run(args.config)

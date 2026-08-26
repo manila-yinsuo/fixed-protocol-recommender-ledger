@@ -1,0 +1,953 @@
+{
+  "$schema": "./protocol-ledger.schema.json",
+  "schema_version": "0.1.0",
+  "ledger_id": "014-peerj-phase1-retrospective-v0",
+  "title": "Retrospective protocol-sensitivity ledger for the 014 recommender study",
+  "ledger_status": "DRAFT",
+  "design_mode": "RETROSPECTIVE_MAPPING",
+  "created_at": "2026-08-09",
+  "evidence_cutoff": "2026-08-09",
+  "research_question": "Which isolated offline-evaluation dimensions change the observed NDCG@20 winner, which only shift metric levels, and which current comparisons remain undecidable under a predeclared policy?",
+  "scope": {
+    "primary_metric": "NDCG@20",
+    "comparison_unit": "dataset sample x split protocol, aggregated over three paired seeds",
+    "unit_of_inference": "the seven local manuscript-facing configurations and their bounded samples",
+    "claim_boundary": "The ledger supports attributable, retrospective descriptions within the frozen local pipeline; it does not establish universal model rankings, causal effects, tuned-model superiority, or independent-framework parity.",
+    "target_venue": "PeerJ Computer Science",
+    "article_type": "Research Article"
+  },
+  "evidence_freeze": {
+    "git_snapshot": {
+      "project_root": "../..",
+      "branch": "codex/peerj-transfer",
+      "head": "b29df10",
+      "worktree_note": "Only the hash-listed tracked-clean configs, code, and tables are evidence for this ledger. Existing dirty IEEE manuscript and submission-package files are excluded."
+    },
+    "artifacts": [
+      {
+        "id": "E-CFG-ML-LOW-CAP",
+        "path": "configs/formal-movielens25m-500k-v1.yaml",
+        "role": "CONFIG",
+        "sha256": "3ed89f1384ad3ae6b347635168a7076f48bd2bd698851687a2a6dd3eb9fdf8b5",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "MovieLens low-budget, 500-user-cap configuration."
+      },
+      {
+        "id": "E-CFG-AMZ-MI-LOW-CAP",
+        "path": "configs/formal-amazon-reviews2023-musical-instruments-100k-v1.yaml",
+        "role": "CONFIG",
+        "sha256": "2f26cf667f01e5cbc41e653ef49a2a77a29fe6e6c279d13cd11a3714e4d40dcd",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Amazon Musical Instruments low-budget, 500-user-cap configuration."
+      },
+      {
+        "id": "E-CFG-AMZ-IS-LOW-CAP",
+        "path": "configs/formal-amazon-reviews2023-industrial-and-scientific-100k-v1.yaml",
+        "role": "CONFIG",
+        "sha256": "6ed5363138d879fb87e7dc59048a8f36921014cd403d2ab84f3d07e1995163a0",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Supplementary Amazon Industrial and Scientific low-budget, 500-user-cap configuration."
+      },
+      {
+        "id": "E-CFG-ML-HIGH-CAP",
+        "path": "configs/fairness-movielens25m-500k-10epoch-v1.yaml",
+        "role": "CONFIG",
+        "sha256": "b16f72bbc275ea9641902d76ab63766db11c05fb7c6cbde0d73dcc4c6cd45634",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "MovieLens 10-epoch learned-model rerun; fixed baselines are reused when assembling the four-model state."
+      },
+      {
+        "id": "E-CFG-AMZ-MI-HIGH-CAP",
+        "path": "configs/fairness-amazon-musical-instruments-100k-10epoch-v1.yaml",
+        "role": "CONFIG",
+        "sha256": "8e320e3fb4292bb93c300e6e3ceeb1c98ae07a1fdfcc8d0ebdfaf0d4e7090430",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Amazon Musical Instruments 10-epoch learned-model rerun; fixed baselines are reused when assembling the four-model state."
+      },
+      {
+        "id": "E-CFG-ML-HIGH-ALL",
+        "path": "configs/all-user-movielens25m-500k-10epoch-v1.yaml",
+        "role": "CONFIG",
+        "sha256": "a00cbdbb4f5b68729e506ae13860ace9cd2b413f5d2db4faaae6d314018e03a7",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "MovieLens 10-epoch all-candidate-covered-user configuration."
+      },
+      {
+        "id": "E-CFG-AMZ-MI-HIGH-ALL",
+        "path": "configs/all-user-amazon-musical-instruments-100k-10epoch-v1.yaml",
+        "role": "CONFIG",
+        "sha256": "89d87675b399688ffc3958c5e4cde351edec2e4152c381bee35ef022df20cd14",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Amazon Musical Instruments 10-epoch all-candidate-covered-user configuration."
+      },
+      {
+        "id": "E-TBL-FORMAL-MEANS",
+        "path": "results/tables/smoke_mean_std.csv",
+        "role": "TABLE",
+        "sha256": "df9a6c16d7d8abeca4aa7d875563b7f9b4ca04a6954726e94b0ba92528ee56be",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Current aggregate table containing formal, fairness, all-user, and smoke rows; claims must select the named configuration rows."
+      },
+      {
+        "id": "E-TBL-FORMAL-MARGINS",
+        "path": "results/tables/formal_v1_paired_seed_margins.csv",
+        "role": "TABLE",
+        "sha256": "1aad7bba6190267025430a0dc3ef65ce39fdcb2d383ef10158f910831b27b21d",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Paired-seed winner-runner margins for the three formal-v1 dataset samples."
+      },
+      {
+        "id": "E-TBL-BUDGET-DELTA",
+        "path": "results/tables/training_budget_sensitivity.csv",
+        "role": "TABLE",
+        "sha256": "40d26e16feb09a3d19bbb8756d373864274186cd4c64c54670bd4907632f3e1f",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Paired low-versus-high epoch NDCG@20 deltas for BPR-MF and LightGCN."
+      },
+      {
+        "id": "E-TBL-BUDGET-RANK",
+        "path": "results/tables/training_budget_rank_check.csv",
+        "role": "TABLE",
+        "sha256": "279ffd23c855e48eae6ca1d141fcb9416596634ef84055180c9e48a019799dd3",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Four-model rankings after replacing learned-model rows with 10-epoch results."
+      },
+      {
+        "id": "E-TBL-CAP-DELTA",
+        "path": "results/tables/all_user_cap_sensitivity.csv",
+        "role": "TABLE",
+        "sha256": "ff1efa44a9bf68d3b5c08fd34cb98f5c0ab2e2a21e0b4ae7e03d14af5c888735",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Capped versus all-user NDCG@20 means by dataset, split, and model."
+      },
+      {
+        "id": "E-TBL-ALLUSER-RANK",
+        "path": "results/tables/all_user_rank_check.csv",
+        "role": "TABLE",
+        "sha256": "cf5740d5a29a0e7c25d23184f663970957a9e287ba68a24fa4abd583cdfc1486",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "All-user 10-epoch four-model rankings."
+      },
+      {
+        "id": "E-TBL-ALLUSER-CI",
+        "path": "results/tables/all_user_focal_contrast_ci.csv",
+        "role": "TABLE",
+        "sha256": "3f738d4853abbcd81320f59afad5b037700d6eef6390a750658a8de9b8f4f8b9",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Current 5,000-repetition hierarchical paired-bootstrap intervals for six focal winner-runner contrasts."
+      },
+      {
+        "id": "E-CODE-RUN",
+        "path": "scripts/run_smoke.py",
+        "role": "CODE",
+        "sha256": "c167b775ee00692abcbed178959902a2d6c66961f35e3e150439c0fbd1c516b6",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Experiment entry point."
+      },
+      {
+        "id": "E-CODE-DATA",
+        "path": "src/recsys_smoke/data.py",
+        "role": "CODE",
+        "sha256": "0bc4dcf1f46417afd71a4e2bf90b198e0adf100353a4344da1056e9dbb3ba525",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Data loading, thresholding, and iterative filtering implementation."
+      },
+      {
+        "id": "E-CODE-SPLITS",
+        "path": "src/recsys_smoke/splits.py",
+        "role": "CODE",
+        "sha256": "95a90c05ba84d698cf6b30099c17142dc75125ebe60b3962fef3ce06c99c14de",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Random, leave-one-out, and temporal split implementation."
+      },
+      {
+        "id": "E-CODE-MODELS",
+        "path": "src/recsys_smoke/models.py",
+        "role": "CODE",
+        "sha256": "e5fcede9ab3f8321a5ba7e03119cd6e19fe18c0f961f15a93eef198d7c905a7c",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Local baseline implementations."
+      },
+      {
+        "id": "E-CODE-METRICS",
+        "path": "src/recsys_smoke/metrics.py",
+        "role": "CODE",
+        "sha256": "565bc4cd950a846437e0f91fa3c6644d01a3bce9e7c0a4ca8a40ef694505b2fd",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Train-catalog evaluation and stable score-descending, item-id-ascending tie policy."
+      },
+      {
+        "id": "E-CODE-BUDGET",
+        "path": "scripts/training_budget_sensitivity.py",
+        "role": "CODE",
+        "sha256": "b7bf58a08f57ac1d5ee6379c1cfd906ac6338a05bc0e5a99087806c49b278eb3",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "Training-budget delta and composite four-model ranking builder."
+      },
+      {
+        "id": "E-CODE-ALLUSER",
+        "path": "scripts/all_user_uncertainty_analysis.py",
+        "role": "CODE",
+        "sha256": "50b3f1b5a95beb477d1765db307be00ee15729a4c613e46cc48ff44722aaa387",
+        "git_state": "TRACKED_CLEAN",
+        "required_for_claims": true,
+        "notes": "All-user rank, cap sensitivity, integrity checks, and hierarchical paired-bootstrap implementation."
+      }
+    ]
+  },
+  "dimensions": {
+    "fixed": [
+      {
+        "id": "F-PREPROCESSING",
+        "label": "Implicit preprocessing",
+        "value": {
+          "rating_threshold": 4.0,
+          "min_user_interactions": 5,
+          "min_item_interactions": 5
+        },
+        "rationale": "The threshold and iterative 5-core filtering remain fixed across the seven configurations."
+      },
+      {
+        "id": "F-SPLITS",
+        "label": "Split set",
+        "value": ["random", "leave_one_out", "temporal"],
+        "rationale": "Every protocol node contains the same three split definitions."
+      },
+      {
+        "id": "F-CANDIDATES",
+        "label": "Candidate construction and tie policy",
+        "value": {
+          "universe": "TRAIN_CATALOG",
+          "exclude_training_history": true,
+          "sampled_evaluation_negatives": false,
+          "tie_policy": "SCORE_DESC_ITEM_ID_ASC_STABLE"
+        },
+        "rationale": "Candidate construction and deterministic tie handling are fixed to keep rank changes attributable to declared interventions."
+      },
+      {
+        "id": "F-MODEL-SET",
+        "label": "Comparison model set",
+        "value": ["popularity", "itemknn", "bpr_mf", "lightgcn"],
+        "rationale": "The canonical comparison always contains the same four baselines, including reused deterministic baselines in the budget comparison."
+      },
+      {
+        "id": "F-SEEDS",
+        "label": "Seed set",
+        "value": [20260708, 20260709, 20260710],
+        "rationale": "All manuscript-facing nodes use the same three seeds."
+      },
+      {
+        "id": "F-METRICS",
+        "label": "Top-20 outcomes",
+        "value": ["Recall@20", "NDCG@20", "MRR@20", "train_seconds", "eval_seconds"],
+        "rationale": "NDCG@20 is primary; the remaining fields are secondary or diagnostic."
+      }
+    ],
+    "interventions": [
+      {
+        "id": "I-DATASET",
+        "label": "Dataset sample",
+        "path_prefixes": ["dataset"],
+        "levels": ["MovieLens-25M-500k", "Amazon-MI-100k", "Amazon-IS-100k"],
+        "one_factor_rule": "A dataset edge may change only the source, field mapping, category, and read-cap fields nested below dataset; all evaluation and model fields must remain identical."
+      },
+      {
+        "id": "I-TRAINING-BUDGET",
+        "label": "Learned-model epoch budget",
+        "path_prefixes": ["model_training.bpr_mf.epochs", "model_training.lightgcn.epochs"],
+        "levels": ["BPR3-LightGCN2", "BPR10-LightGCN10"],
+        "one_factor_rule": "Only BPR-MF and LightGCN epoch counts may change; fixed baselines, other hyperparameters, data, splits, candidates, users, metrics, and seeds remain fixed."
+      },
+      {
+        "id": "I-USER-COVERAGE",
+        "label": "Evaluated-user coverage",
+        "path_prefixes": ["evaluation.max_eval_users", "evaluation.user_coverage"],
+        "levels": ["FIRST-500-CANDIDATE-COVERED", "ALL-CANDIDATE-COVERED"],
+        "one_factor_rule": "Only the user-cap field and its semantic coverage label may change; per-user metric persistence is instrumentation, not a protocol factor."
+      }
+    ],
+    "observed": [
+      {
+        "id": "O-WINNER",
+        "label": "Mean-NDCG@20 winner",
+        "source_artifact_ids": ["E-TBL-FORMAL-MARGINS", "E-TBL-BUDGET-RANK", "E-TBL-ALLUSER-RANK"],
+        "unit": "model label per dataset sample and split",
+        "role": "PRIMARY"
+      },
+      {
+        "id": "O-LEVEL",
+        "label": "NDCG@20 metric level",
+        "source_artifact_ids": ["E-TBL-BUDGET-DELTA", "E-TBL-CAP-DELTA"],
+        "unit": "absolute NDCG@20 difference",
+        "role": "SECONDARY"
+      },
+      {
+        "id": "O-UNCERTAINTY",
+        "label": "Focal winner-runner uncertainty",
+        "source_artifact_ids": ["E-TBL-FORMAL-MARGINS", "E-TBL-ALLUSER-CI"],
+        "unit": "paired-seed margins or 95% hierarchical paired-bootstrap interval",
+        "role": "SECONDARY"
+      },
+      {
+        "id": "O-RUNTIME",
+        "label": "Local wall-clock runtime",
+        "source_artifact_ids": ["E-TBL-FORMAL-MEANS"],
+        "unit": "seconds on the local machine",
+        "role": "DIAGNOSTIC"
+      }
+    ]
+  },
+  "protocol_nodes": [
+    {
+      "id": "N-ML-LOW-CAP",
+      "label": "MovieLens low budget, first 500 users",
+      "canonical_protocol": {
+        "dataset": {
+          "sample_id": "MovieLens-25M-500k",
+          "family": "MovieLens 25M",
+          "category": "ratings",
+          "interaction_file": "ratings.csv",
+          "user_field": "userId",
+          "item_field": "movieId",
+          "rating_field": "rating",
+          "timestamp_field": "timestamp",
+          "max_interactions": 500000
+        },
+        "preprocessing": {
+          "rating_threshold": 4.0,
+          "min_user_interactions": 5,
+          "min_item_interactions": 5
+        },
+        "splits": ["random", "leave_one_out", "temporal"],
+        "candidate_policy": {
+          "universe": "TRAIN_CATALOG",
+          "exclude_training_history": true,
+          "sampled_evaluation_negatives": false,
+          "tie_policy": "SCORE_DESC_ITEM_ID_ASC_STABLE"
+        },
+        "models": ["popularity", "itemknn", "bpr_mf", "lightgcn"],
+        "model_training": {
+          "itemknn": {"neighbors": 50},
+          "bpr_mf": {"factors": 32, "epochs": 3, "learning_rate": 0.01, "regularization": 0.001},
+          "lightgcn": {"factors": 32, "layers": 2, "epochs": 2, "learning_rate": 0.01, "regularization": 0.001}
+        },
+        "evaluation": {
+          "top_k": 20,
+          "metrics": ["Recall@20", "NDCG@20", "MRR@20"],
+          "max_eval_users": 500,
+          "user_coverage": "FIRST-500-CANDIDATE-COVERED"
+        },
+        "seeds": [20260708, 20260709, 20260710]
+      },
+      "evidence_artifact_ids": ["E-CFG-ML-LOW-CAP", "E-TBL-FORMAL-MEANS", "E-TBL-FORMAL-MARGINS"],
+      "assembly_notes": "Canonical state removes run-stage labels and retains only scientifically relevant protocol fields."
+    },
+    {
+      "id": "N-AMZ-MI-LOW-CAP",
+      "label": "Amazon Musical Instruments low budget, first 500 users",
+      "canonical_protocol": {
+        "dataset": {
+          "sample_id": "Amazon-MI-100k",
+          "family": "Amazon Reviews 2023",
+          "category": "Musical_Instruments",
+          "interaction_file": "Musical_Instruments_5core.csv",
+          "user_field": "user_id",
+          "item_field": "parent_asin",
+          "rating_field": "rating",
+          "timestamp_field": "timestamp",
+          "max_interactions": 100000
+        },
+        "preprocessing": {
+          "rating_threshold": 4.0,
+          "min_user_interactions": 5,
+          "min_item_interactions": 5
+        },
+        "splits": ["random", "leave_one_out", "temporal"],
+        "candidate_policy": {
+          "universe": "TRAIN_CATALOG",
+          "exclude_training_history": true,
+          "sampled_evaluation_negatives": false,
+          "tie_policy": "SCORE_DESC_ITEM_ID_ASC_STABLE"
+        },
+        "models": ["popularity", "itemknn", "bpr_mf", "lightgcn"],
+        "model_training": {
+          "itemknn": {"neighbors": 50},
+          "bpr_mf": {"factors": 32, "epochs": 3, "learning_rate": 0.01, "regularization": 0.001},
+          "lightgcn": {"factors": 32, "layers": 2, "epochs": 2, "learning_rate": 0.01, "regularization": 0.001}
+        },
+        "evaluation": {
+          "top_k": 20,
+          "metrics": ["Recall@20", "NDCG@20", "MRR@20"],
+          "max_eval_users": 500,
+          "user_coverage": "FIRST-500-CANDIDATE-COVERED"
+        },
+        "seeds": [20260708, 20260709, 20260710]
+      },
+      "evidence_artifact_ids": ["E-CFG-AMZ-MI-LOW-CAP", "E-TBL-FORMAL-MEANS", "E-TBL-FORMAL-MARGINS"],
+      "assembly_notes": "Canonical state treats the 100k read cap as part of the dataset-sample intervention."
+    },
+    {
+      "id": "N-AMZ-IS-LOW-CAP",
+      "label": "Amazon Industrial and Scientific low budget, first 500 users",
+      "canonical_protocol": {
+        "dataset": {
+          "sample_id": "Amazon-IS-100k",
+          "family": "Amazon Reviews 2023",
+          "category": "Industrial_and_Scientific",
+          "interaction_file": "Industrial_and_Scientific_5core.csv",
+          "user_field": "user_id",
+          "item_field": "parent_asin",
+          "rating_field": "rating",
+          "timestamp_field": "timestamp",
+          "max_interactions": 100000
+        },
+        "preprocessing": {
+          "rating_threshold": 4.0,
+          "min_user_interactions": 5,
+          "min_item_interactions": 5
+        },
+        "splits": ["random", "leave_one_out", "temporal"],
+        "candidate_policy": {
+          "universe": "TRAIN_CATALOG",
+          "exclude_training_history": true,
+          "sampled_evaluation_negatives": false,
+          "tie_policy": "SCORE_DESC_ITEM_ID_ASC_STABLE"
+        },
+        "models": ["popularity", "itemknn", "bpr_mf", "lightgcn"],
+        "model_training": {
+          "itemknn": {"neighbors": 50},
+          "bpr_mf": {"factors": 32, "epochs": 3, "learning_rate": 0.01, "regularization": 0.001},
+          "lightgcn": {"factors": 32, "layers": 2, "epochs": 2, "learning_rate": 0.01, "regularization": 0.001}
+        },
+        "evaluation": {
+          "top_k": 20,
+          "metrics": ["Recall@20", "NDCG@20", "MRR@20"],
+          "max_eval_users": 500,
+          "user_coverage": "FIRST-500-CANDIDATE-COVERED"
+        },
+        "seeds": [20260708, 20260709, 20260710]
+      },
+      "evidence_artifact_ids": ["E-CFG-AMZ-IS-LOW-CAP", "E-TBL-FORMAL-MEANS", "E-TBL-FORMAL-MARGINS"],
+      "assembly_notes": "This is a supplementary category-level node, not a full Amazon-domain population."
+    },
+    {
+      "id": "N-ML-HIGH-CAP",
+      "label": "MovieLens 10-epoch learned models, first 500 users",
+      "canonical_protocol": {
+        "dataset": {
+          "sample_id": "MovieLens-25M-500k",
+          "family": "MovieLens 25M",
+          "category": "ratings",
+          "interaction_file": "ratings.csv",
+          "user_field": "userId",
+          "item_field": "movieId",
+          "rating_field": "rating",
+          "timestamp_field": "timestamp",
+          "max_interactions": 500000
+        },
+        "preprocessing": {
+          "rating_threshold": 4.0,
+          "min_user_interactions": 5,
+          "min_item_interactions": 5
+        },
+        "splits": ["random", "leave_one_out", "temporal"],
+        "candidate_policy": {
+          "universe": "TRAIN_CATALOG",
+          "exclude_training_history": true,
+          "sampled_evaluation_negatives": false,
+          "tie_policy": "SCORE_DESC_ITEM_ID_ASC_STABLE"
+        },
+        "models": ["popularity", "itemknn", "bpr_mf", "lightgcn"],
+        "model_training": {
+          "itemknn": {"neighbors": 50},
+          "bpr_mf": {"factors": 32, "epochs": 10, "learning_rate": 0.01, "regularization": 0.001},
+          "lightgcn": {"factors": 32, "layers": 2, "epochs": 10, "learning_rate": 0.01, "regularization": 0.001}
+        },
+        "evaluation": {
+          "top_k": 20,
+          "metrics": ["Recall@20", "NDCG@20", "MRR@20"],
+          "max_eval_users": 500,
+          "user_coverage": "FIRST-500-CANDIDATE-COVERED"
+        },
+        "seeds": [20260708, 20260709, 20260710]
+      },
+      "evidence_artifact_ids": ["E-CFG-ML-HIGH-CAP", "E-CFG-ML-LOW-CAP", "E-TBL-BUDGET-DELTA", "E-TBL-BUDGET-RANK"],
+      "assembly_notes": "The high-budget config reruns learned models only; the canonical four-model state reuses low-budget Popularity and ItemKNN through the hash-frozen aggregation script and table."
+    },
+    {
+      "id": "N-AMZ-MI-HIGH-CAP",
+      "label": "Amazon Musical Instruments 10-epoch learned models, first 500 users",
+      "canonical_protocol": {
+        "dataset": {
+          "sample_id": "Amazon-MI-100k",
+          "family": "Amazon Reviews 2023",
+          "category": "Musical_Instruments",
+          "interaction_file": "Musical_Instruments_5core.csv",
+          "user_field": "user_id",
+          "item_field": "parent_asin",
+          "rating_field": "rating",
+          "timestamp_field": "timestamp",
+          "max_interactions": 100000
+        },
+        "preprocessing": {
+          "rating_threshold": 4.0,
+          "min_user_interactions": 5,
+          "min_item_interactions": 5
+        },
+        "splits": ["random", "leave_one_out", "temporal"],
+        "candidate_policy": {
+          "universe": "TRAIN_CATALOG",
+          "exclude_training_history": true,
+          "sampled_evaluation_negatives": false,
+          "tie_policy": "SCORE_DESC_ITEM_ID_ASC_STABLE"
+        },
+        "models": ["popularity", "itemknn", "bpr_mf", "lightgcn"],
+        "model_training": {
+          "itemknn": {"neighbors": 50},
+          "bpr_mf": {"factors": 32, "epochs": 10, "learning_rate": 0.01, "regularization": 0.001},
+          "lightgcn": {"factors": 32, "layers": 2, "epochs": 10, "learning_rate": 0.01, "regularization": 0.001}
+        },
+        "evaluation": {
+          "top_k": 20,
+          "metrics": ["Recall@20", "NDCG@20", "MRR@20"],
+          "max_eval_users": 500,
+          "user_coverage": "FIRST-500-CANDIDATE-COVERED"
+        },
+        "seeds": [20260708, 20260709, 20260710]
+      },
+      "evidence_artifact_ids": ["E-CFG-AMZ-MI-HIGH-CAP", "E-CFG-AMZ-MI-LOW-CAP", "E-TBL-BUDGET-DELTA", "E-TBL-BUDGET-RANK"],
+      "assembly_notes": "The high-budget config reruns learned models only; the canonical four-model state reuses low-budget Popularity and ItemKNN through the hash-frozen aggregation script and table."
+    },
+    {
+      "id": "N-ML-HIGH-ALL",
+      "label": "MovieLens 10-epoch learned models, all candidate-covered users",
+      "canonical_protocol": {
+        "dataset": {
+          "sample_id": "MovieLens-25M-500k",
+          "family": "MovieLens 25M",
+          "category": "ratings",
+          "interaction_file": "ratings.csv",
+          "user_field": "userId",
+          "item_field": "movieId",
+          "rating_field": "rating",
+          "timestamp_field": "timestamp",
+          "max_interactions": 500000
+        },
+        "preprocessing": {
+          "rating_threshold": 4.0,
+          "min_user_interactions": 5,
+          "min_item_interactions": 5
+        },
+        "splits": ["random", "leave_one_out", "temporal"],
+        "candidate_policy": {
+          "universe": "TRAIN_CATALOG",
+          "exclude_training_history": true,
+          "sampled_evaluation_negatives": false,
+          "tie_policy": "SCORE_DESC_ITEM_ID_ASC_STABLE"
+        },
+        "models": ["popularity", "itemknn", "bpr_mf", "lightgcn"],
+        "model_training": {
+          "itemknn": {"neighbors": 50},
+          "bpr_mf": {"factors": 32, "epochs": 10, "learning_rate": 0.01, "regularization": 0.001},
+          "lightgcn": {"factors": 32, "layers": 2, "epochs": 10, "learning_rate": 0.01, "regularization": 0.001}
+        },
+        "evaluation": {
+          "top_k": 20,
+          "metrics": ["Recall@20", "NDCG@20", "MRR@20"],
+          "max_eval_users": null,
+          "user_coverage": "ALL-CANDIDATE-COVERED"
+        },
+        "seeds": [20260708, 20260709, 20260710]
+      },
+      "evidence_artifact_ids": ["E-CFG-ML-HIGH-ALL", "E-TBL-CAP-DELTA", "E-TBL-ALLUSER-RANK", "E-TBL-ALLUSER-CI"],
+      "assembly_notes": "Per-user metric persistence enables the separate focal-contrast uncertainty analysis but is treated as instrumentation outside the canonical intervention state."
+    },
+    {
+      "id": "N-AMZ-MI-HIGH-ALL",
+      "label": "Amazon Musical Instruments 10-epoch learned models, all candidate-covered users",
+      "canonical_protocol": {
+        "dataset": {
+          "sample_id": "Amazon-MI-100k",
+          "family": "Amazon Reviews 2023",
+          "category": "Musical_Instruments",
+          "interaction_file": "Musical_Instruments_5core.csv",
+          "user_field": "user_id",
+          "item_field": "parent_asin",
+          "rating_field": "rating",
+          "timestamp_field": "timestamp",
+          "max_interactions": 100000
+        },
+        "preprocessing": {
+          "rating_threshold": 4.0,
+          "min_user_interactions": 5,
+          "min_item_interactions": 5
+        },
+        "splits": ["random", "leave_one_out", "temporal"],
+        "candidate_policy": {
+          "universe": "TRAIN_CATALOG",
+          "exclude_training_history": true,
+          "sampled_evaluation_negatives": false,
+          "tie_policy": "SCORE_DESC_ITEM_ID_ASC_STABLE"
+        },
+        "models": ["popularity", "itemknn", "bpr_mf", "lightgcn"],
+        "model_training": {
+          "itemknn": {"neighbors": 50},
+          "bpr_mf": {"factors": 32, "epochs": 10, "learning_rate": 0.01, "regularization": 0.001},
+          "lightgcn": {"factors": 32, "layers": 2, "epochs": 10, "learning_rate": 0.01, "regularization": 0.001}
+        },
+        "evaluation": {
+          "top_k": 20,
+          "metrics": ["Recall@20", "NDCG@20", "MRR@20"],
+          "max_eval_users": null,
+          "user_coverage": "ALL-CANDIDATE-COVERED"
+        },
+        "seeds": [20260708, 20260709, 20260710]
+      },
+      "evidence_artifact_ids": ["E-CFG-AMZ-MI-HIGH-ALL", "E-TBL-CAP-DELTA", "E-TBL-ALLUSER-RANK", "E-TBL-ALLUSER-CI"],
+      "assembly_notes": "Per-user metric persistence enables the separate focal-contrast uncertainty analysis but is treated as instrumentation outside the canonical intervention state."
+    }
+  ],
+  "intervention_edges": [
+    {
+      "id": "EDGE-DATASET-ML-AMZ-MI",
+      "source_node": "N-ML-LOW-CAP",
+      "target_node": "N-AMZ-MI-LOW-CAP",
+      "changed_factor_id": "I-DATASET",
+      "declared_changed_paths": [
+        "dataset.category",
+        "dataset.family",
+        "dataset.interaction_file",
+        "dataset.item_field",
+        "dataset.max_interactions",
+        "dataset.sample_id",
+        "dataset.user_field"
+      ],
+      "comparison_unit": "the same split protocol across the two dataset samples",
+      "seed_pairing": "EXACT",
+      "user_pairing": "NOT_APPLICABLE",
+      "evidence_artifact_ids": ["E-CFG-ML-LOW-CAP", "E-CFG-AMZ-MI-LOW-CAP", "E-TBL-FORMAL-MARGINS"],
+      "validity": "VALID",
+      "notes": "The conceptual dataset factor includes source family, category, schema mapping, and read-cap-defined sample identity. Rating and timestamp field names happen to match and therefore do not appear in the diff."
+    },
+    {
+      "id": "EDGE-DATASET-ML-AMZ-IS",
+      "source_node": "N-ML-LOW-CAP",
+      "target_node": "N-AMZ-IS-LOW-CAP",
+      "changed_factor_id": "I-DATASET",
+      "declared_changed_paths": [
+        "dataset.category",
+        "dataset.family",
+        "dataset.interaction_file",
+        "dataset.item_field",
+        "dataset.max_interactions",
+        "dataset.sample_id",
+        "dataset.user_field"
+      ],
+      "comparison_unit": "the same split protocol across the two dataset samples",
+      "seed_pairing": "EXACT",
+      "user_pairing": "NOT_APPLICABLE",
+      "evidence_artifact_ids": ["E-CFG-ML-LOW-CAP", "E-CFG-AMZ-IS-LOW-CAP", "E-TBL-FORMAL-MARGINS"],
+      "validity": "VALID",
+      "notes": "The Industrial and Scientific node is a smaller supplementary category sample and is not weighted as a co-primary dataset."
+    },
+    {
+      "id": "EDGE-BUDGET-ML",
+      "source_node": "N-ML-LOW-CAP",
+      "target_node": "N-ML-HIGH-CAP",
+      "changed_factor_id": "I-TRAINING-BUDGET",
+      "declared_changed_paths": ["model_training.bpr_mf.epochs", "model_training.lightgcn.epochs"],
+      "comparison_unit": "model x split with exact seed pairing",
+      "seed_pairing": "EXACT",
+      "user_pairing": "EXACT",
+      "evidence_artifact_ids": ["E-CFG-ML-LOW-CAP", "E-CFG-ML-HIGH-CAP", "E-TBL-BUDGET-DELTA", "E-TBL-BUDGET-RANK", "E-CODE-BUDGET"],
+      "validity": "PROVISIONAL",
+      "notes": "The canonical edge changes epochs only, but the four-model target is a composite of rerun learned models and reused fixed baselines; it is not validation-based tuning or independent-framework parity."
+    },
+    {
+      "id": "EDGE-BUDGET-AMZ-MI",
+      "source_node": "N-AMZ-MI-LOW-CAP",
+      "target_node": "N-AMZ-MI-HIGH-CAP",
+      "changed_factor_id": "I-TRAINING-BUDGET",
+      "declared_changed_paths": ["model_training.bpr_mf.epochs", "model_training.lightgcn.epochs"],
+      "comparison_unit": "model x split with exact seed pairing",
+      "seed_pairing": "EXACT",
+      "user_pairing": "EXACT",
+      "evidence_artifact_ids": ["E-CFG-AMZ-MI-LOW-CAP", "E-CFG-AMZ-MI-HIGH-CAP", "E-TBL-BUDGET-DELTA", "E-TBL-BUDGET-RANK", "E-CODE-BUDGET"],
+      "validity": "PROVISIONAL",
+      "notes": "The canonical edge changes epochs only, but the four-model target is a composite of rerun learned models and reused fixed baselines; it is not validation-based tuning or independent-framework parity."
+    },
+    {
+      "id": "EDGE-COVERAGE-ML",
+      "source_node": "N-ML-HIGH-CAP",
+      "target_node": "N-ML-HIGH-ALL",
+      "changed_factor_id": "I-USER-COVERAGE",
+      "declared_changed_paths": ["evaluation.max_eval_users", "evaluation.user_coverage"],
+      "comparison_unit": "model x split under nested user coverage",
+      "seed_pairing": "EXACT",
+      "user_pairing": "NESTED",
+      "evidence_artifact_ids": ["E-CFG-ML-HIGH-CAP", "E-CFG-ML-HIGH-ALL", "E-TBL-CAP-DELTA", "E-TBL-ALLUSER-RANK"],
+      "validity": "VALID",
+      "notes": "Winner identity is comparable, but the current table does not provide a paired interval for each capped-versus-all-user level difference."
+    },
+    {
+      "id": "EDGE-COVERAGE-AMZ-MI",
+      "source_node": "N-AMZ-MI-HIGH-CAP",
+      "target_node": "N-AMZ-MI-HIGH-ALL",
+      "changed_factor_id": "I-USER-COVERAGE",
+      "declared_changed_paths": ["evaluation.max_eval_users", "evaluation.user_coverage"],
+      "comparison_unit": "model x split under nested user coverage",
+      "seed_pairing": "EXACT",
+      "user_pairing": "NESTED",
+      "evidence_artifact_ids": ["E-CFG-AMZ-MI-HIGH-CAP", "E-CFG-AMZ-MI-HIGH-ALL", "E-TBL-CAP-DELTA", "E-TBL-ALLUSER-RANK"],
+      "validity": "VALID",
+      "notes": "Winner identity is comparable, but the current table does not provide a paired interval for each capped-versus-all-user level difference."
+    }
+  ],
+  "decision_policy": {
+    "primary_metric": "NDCG@20",
+    "aggregation": "Arithmetic mean across the exact seed set 20260708, 20260709, and 20260710 for each dataset sample, split, and model.",
+    "tie_policy": {
+      "score_order": "DESCENDING",
+      "secondary_key": "item identifier ascending",
+      "sort_stability": "STABLE"
+    },
+    "winner_rule": {
+      "rule": "WINNER_CHANGE is recorded when the aggregate NDCG@20 top-model label differs between valid or provisional one-factor nodes; confidence is separately qualified by paired-seed or paired-user evidence.",
+      "requires_uncertainty": false
+    },
+    "level_rule": {
+      "rule": "LEVEL_CHANGE requires the winner to remain unchanged and a prospectively locked practical tolerance to be exceeded with the predeclared uncertainty criterion; STABLE requires the corresponding interval to remain inside that tolerance.",
+      "tolerance_policy": {
+        "status": "PENDING_PROSPECTIVE_LOCK",
+        "scale": "NONE",
+        "threshold": null,
+        "justification": null,
+        "locked_at": null
+      }
+    },
+    "uncertainty_policy": {
+      "status": "PARTIAL",
+      "method": "Three-seed paired margins for formal-v1 winners and a two-level paired bootstrap over seeds and users for six preselected all-user winner-runner contrasts.",
+      "confidence_level": 0.95,
+      "repetitions": 5000,
+      "multiplicity": "No multiplicity correction; intervals are descriptive and conditional on the current samples, implementations, splits, and seeds."
+    },
+    "classification_precedence": [
+      "INVALID_COMPARISON",
+      "INCONCLUSIVE",
+      "WINNER_CHANGE",
+      "LEVEL_CHANGE",
+      "STABLE"
+    ]
+  },
+  "outcomes": [
+    {
+      "id": "OUT-DATASET-ML-AMZ-MI",
+      "edge_id": "EDGE-DATASET-ML-AMZ-MI",
+      "scope_label": "random, leave-one-out, and temporal splits",
+      "classification": "WINNER_CHANGE",
+      "from_winner": "itemknn",
+      "to_winner": "popularity",
+      "observed_signals": ["WINNER_CHANGED"],
+      "evidence_artifact_ids": ["E-TBL-FORMAL-MARGINS"],
+      "confidence_status": "RETROSPECTIVE_DESCRIPTIVE",
+      "reason": "ItemKNN leads all three MovieLens formal-v1 splits, whereas Popularity leads all three Amazon Musical Instruments formal-v1 splits under the same low-budget capped protocol."
+    },
+    {
+      "id": "OUT-DATASET-ML-AMZ-IS",
+      "edge_id": "EDGE-DATASET-ML-AMZ-IS",
+      "scope_label": "random, leave-one-out, and temporal splits",
+      "classification": "WINNER_CHANGE",
+      "from_winner": "itemknn",
+      "to_winner": "popularity",
+      "observed_signals": ["WINNER_CHANGED"],
+      "evidence_artifact_ids": ["E-TBL-FORMAL-MARGINS"],
+      "confidence_status": "RETROSPECTIVE_DESCRIPTIVE",
+      "reason": "ItemKNN leads all three MovieLens formal-v1 splits, whereas Popularity leads all three supplementary Amazon Industrial and Scientific splits; the smaller Amazon sample limits generalization."
+    },
+    {
+      "id": "OUT-BUDGET-ML",
+      "edge_id": "EDGE-BUDGET-ML",
+      "scope_label": "all three MovieLens split protocols",
+      "classification": "INCONCLUSIVE",
+      "from_winner": "itemknn",
+      "to_winner": "itemknn",
+      "observed_signals": ["WINNER_STABLE", "METRIC_SHIFT_OBSERVED", "TOLERANCE_NOT_LOCKED"],
+      "evidence_artifact_ids": ["E-TBL-BUDGET-DELTA", "E-TBL-BUDGET-RANK"],
+      "confidence_status": "RETROSPECTIVE_DESCRIPTIVE",
+      "reason": "The winner remains ItemKNN while learned-model NDCG@20 means change, but no practical level-change tolerance was locked before the runs."
+    },
+    {
+      "id": "OUT-BUDGET-AMZ-MI",
+      "edge_id": "EDGE-BUDGET-AMZ-MI",
+      "scope_label": "all three Amazon Musical Instruments split protocols",
+      "classification": "WINNER_CHANGE",
+      "from_winner": "popularity",
+      "to_winner": "lightgcn",
+      "observed_signals": ["WINNER_CHANGED", "METRIC_SHIFT_OBSERVED"],
+      "evidence_artifact_ids": ["E-TBL-BUDGET-DELTA", "E-TBL-BUDGET-RANK"],
+      "confidence_status": "RETROSPECTIVE_DESCRIPTIVE",
+      "reason": "Increasing BPR-MF and LightGCN to 10 epochs changes the aggregate winner from Popularity to LightGCN in every Amazon Musical Instruments split; this is a fixed-budget sensitivity result, not tuned-model superiority."
+    },
+    {
+      "id": "OUT-COVERAGE-ML",
+      "edge_id": "EDGE-COVERAGE-ML",
+      "scope_label": "all three MovieLens split protocols",
+      "classification": "INCONCLUSIVE",
+      "from_winner": "itemknn",
+      "to_winner": "itemknn",
+      "observed_signals": ["WINNER_STABLE", "METRIC_SHIFT_OBSERVED", "TOLERANCE_NOT_LOCKED", "PAIRING_INCOMPLETE"],
+      "evidence_artifact_ids": ["E-TBL-CAP-DELTA", "E-TBL-ALLUSER-RANK"],
+      "confidence_status": "CONDITIONAL",
+      "reason": "Removing the user cap leaves every MovieLens winner unchanged and changes absolute means by up to 0.007775, but the intervention-level paired interval and practical tolerance are absent."
+    },
+    {
+      "id": "OUT-COVERAGE-AMZ-MI",
+      "edge_id": "EDGE-COVERAGE-AMZ-MI",
+      "scope_label": "all three Amazon Musical Instruments split protocols",
+      "classification": "INCONCLUSIVE",
+      "from_winner": "lightgcn",
+      "to_winner": "lightgcn",
+      "observed_signals": ["WINNER_STABLE", "METRIC_SHIFT_OBSERVED", "TOLERANCE_NOT_LOCKED", "PAIRING_INCOMPLETE"],
+      "evidence_artifact_ids": ["E-TBL-CAP-DELTA", "E-TBL-ALLUSER-RANK"],
+      "confidence_status": "CONDITIONAL",
+      "reason": "Removing the user cap leaves every Amazon winner unchanged and changes absolute means by up to 0.006097, but the intervention-level paired interval and practical tolerance are absent."
+    }
+  ],
+  "provenance": {
+    "claims": [
+      {
+        "id": "CLAIM-DATASET",
+        "text": "Under the low-budget, capped protocol, the observed NDCG@20 winner changes from ItemKNN on MovieLens to Popularity on both bounded Amazon category samples across all three split protocols.",
+        "status": "SUPPORTED_DESCRIPTIVELY",
+        "evidence_ids": ["OUT-DATASET-ML-AMZ-MI", "OUT-DATASET-ML-AMZ-IS", "E-TBL-FORMAL-MARGINS"],
+        "downstream_outputs": ["paper/peerj-transfer-phase1/front-matter-concept-v0.md"]
+      },
+      {
+        "id": "CLAIM-BUDGET",
+        "text": "On the bounded Amazon Musical Instruments sample, changing only the fixed epoch budget in the canonical comparison changes the observed winner from Popularity to LightGCN across all three splits.",
+        "status": "SUPPORTED_CONDITIONALLY",
+        "evidence_ids": ["OUT-BUDGET-AMZ-MI", "E-TBL-BUDGET-DELTA", "E-TBL-BUDGET-RANK"],
+        "downstream_outputs": ["paper/peerj-transfer-phase1/front-matter-concept-v0.md"]
+      },
+      {
+        "id": "CLAIM-COVERAGE",
+        "text": "Removing the first-500-user cap changes absolute NDCG@20 levels but not any of the six dataset-by-split winners; a formal LEVEL_CHANGE or STABLE label remains inadmissible without a locked practical tolerance and intervention-level intervals.",
+        "status": "SUPPORTED_CONDITIONALLY",
+        "evidence_ids": ["OUT-COVERAGE-ML", "OUT-COVERAGE-AMZ-MI", "E-TBL-CAP-DELTA", "E-TBL-ALLUSER-RANK"],
+        "downstream_outputs": ["paper/peerj-transfer-phase1/front-matter-concept-v0.md"]
+      },
+      {
+        "id": "CLAIM-UNCERTAINTY",
+        "text": "The six preselected all-user winner-runner NDCG@20 contrasts have 95% hierarchical paired-bootstrap intervals that exclude zero, conditional on the current samples, implementations, splits, users, and seeds.",
+        "status": "SUPPORTED_CONDITIONALLY",
+        "evidence_ids": ["E-TBL-ALLUSER-CI", "E-CODE-ALLUSER"],
+        "downstream_outputs": ["paper/peerj-transfer-phase1/front-matter-concept-v0.md"]
+      },
+      {
+        "id": "CLAIM-METHOD",
+        "text": "The schema and validator constitute a generally validated audit-ready evaluation method.",
+        "status": "PENDING",
+        "evidence_ids": ["EDGE-BUDGET-AMZ-MI", "E-CODE-METRICS"],
+        "downstream_outputs": ["paper/peerj-transfer-phase1/front-matter-concept-v0.md"]
+      }
+    ],
+    "lineage_edges": [
+      {"from_id": "E-CFG-ML-LOW-CAP", "to_id": "N-ML-LOW-CAP", "relation": "CONFIGURES"},
+      {"from_id": "E-CFG-AMZ-MI-LOW-CAP", "to_id": "N-AMZ-MI-LOW-CAP", "relation": "CONFIGURES"},
+      {"from_id": "E-CFG-AMZ-IS-LOW-CAP", "to_id": "N-AMZ-IS-LOW-CAP", "relation": "CONFIGURES"},
+      {"from_id": "E-CFG-ML-HIGH-CAP", "to_id": "N-ML-HIGH-CAP", "relation": "CONFIGURES"},
+      {"from_id": "E-CFG-AMZ-MI-HIGH-CAP", "to_id": "N-AMZ-MI-HIGH-CAP", "relation": "CONFIGURES"},
+      {"from_id": "E-CFG-ML-HIGH-ALL", "to_id": "N-ML-HIGH-ALL", "relation": "CONFIGURES"},
+      {"from_id": "E-CFG-AMZ-MI-HIGH-ALL", "to_id": "N-AMZ-MI-HIGH-ALL", "relation": "CONFIGURES"},
+      {"from_id": "E-CODE-BUDGET", "to_id": "E-TBL-BUDGET-DELTA", "relation": "GENERATES"},
+      {"from_id": "E-CODE-BUDGET", "to_id": "E-TBL-BUDGET-RANK", "relation": "GENERATES"},
+      {"from_id": "E-CODE-ALLUSER", "to_id": "E-TBL-CAP-DELTA", "relation": "GENERATES"},
+      {"from_id": "E-CODE-ALLUSER", "to_id": "E-TBL-ALLUSER-RANK", "relation": "GENERATES"},
+      {"from_id": "E-CODE-ALLUSER", "to_id": "E-TBL-ALLUSER-CI", "relation": "GENERATES"},
+      {"from_id": "E-TBL-FORMAL-MARGINS", "to_id": "OUT-DATASET-ML-AMZ-MI", "relation": "SUPPORTS"},
+      {"from_id": "E-TBL-FORMAL-MARGINS", "to_id": "OUT-DATASET-ML-AMZ-IS", "relation": "SUPPORTS"},
+      {"from_id": "E-TBL-BUDGET-RANK", "to_id": "OUT-BUDGET-AMZ-MI", "relation": "SUPPORTS"},
+      {"from_id": "E-TBL-CAP-DELTA", "to_id": "OUT-COVERAGE-ML", "relation": "SUPPORTS"},
+      {"from_id": "E-TBL-CAP-DELTA", "to_id": "OUT-COVERAGE-AMZ-MI", "relation": "SUPPORTS"},
+      {"from_id": "OUT-DATASET-ML-AMZ-MI", "to_id": "CLAIM-DATASET", "relation": "SUPPORTS"},
+      {"from_id": "OUT-BUDGET-AMZ-MI", "to_id": "CLAIM-BUDGET", "relation": "SUPPORTS"},
+      {"from_id": "OUT-COVERAGE-ML", "to_id": "CLAIM-COVERAGE", "relation": "QUALIFIES"}
+    ],
+    "known_conflicts": [
+      {
+        "id": "CONFLICT-NARRATIVE-TABLE-DRIFT",
+        "description": "The July experiment records contain several earlier rounded Amazon margins that differ from the current regenerated CSV tables.",
+        "resolution": "This ledger freezes and cites the current machine-readable CSV hashes; the narrative records are not evidence artifacts and must be synchronized in a later manuscript-revision phase."
+      },
+      {
+        "id": "CONFLICT-COMPOSITE-BUDGET-NODE",
+        "description": "The fairness configs rerun only BPR-MF and LightGCN, while the canonical comparison node contains four models.",
+        "resolution": "The canonical high-budget state explicitly reuses unchanged Popularity and ItemKNN rows through the hash-frozen aggregation script; budget edges remain PROVISIONAL until an independently validated execution design replaces this composite assembly."
+      },
+      {
+        "id": "CONFLICT-DIRTY-LEGACY-MANUSCRIPT",
+        "description": "The working tree contains pre-existing modified IEEE manuscript and submission-package files outside this Phase 1 scope.",
+        "resolution": "No legacy manuscript or package file is listed as ledger evidence or modified by Phase 1; only hash-listed tracked-clean project artifacts are admissible."
+      }
+    ]
+  },
+  "limitations": [
+    {
+      "id": "L-RETROSPECTIVE",
+      "severity": "CRITICAL",
+      "statement": "The ledger was formalized after the seven configurations had already been executed, so it is a retrospective mapping rather than a preregistered decision record.",
+      "closure_gate": "Prospectively lock the next ledger before Phase 2 parity and tuning runs."
+    },
+    {
+      "id": "L-TOLERANCE",
+      "severity": "MAJOR",
+      "statement": "No practical NDCG@20 tolerance was justified and locked before the existing runs; observed level shifts cannot yet be classified as LEVEL_CHANGE or STABLE.",
+      "closure_gate": "Justify and freeze a domain-relevant tolerance before new evidence is observed."
+    },
+    {
+      "id": "L-TRAINING-FAIRNESS",
+      "severity": "CRITICAL",
+      "statement": "The 3/2-to-10-epoch comparison is a fixed-budget sensitivity check, not validation-based model selection, convergence evidence, or independent-framework parity.",
+      "closure_gate": "Pass GATE-M with a standard framework and a predeclared equal tuning or stopping policy."
+    },
+    {
+      "id": "L-SAMPLES",
+      "severity": "MAJOR",
+      "statement": "MovieLens is read-capped at 500,000 rows, Amazon categories at 100,000 rows, and only three seeds are used; the Industrial and Scientific sample is supplementary and small after filtering.",
+      "closure_gate": "Use the Phase 3 evidence-gap rule rather than claiming population-level generality."
+    },
+    {
+      "id": "L-UNCERTAINTY",
+      "severity": "MAJOR",
+      "statement": "Hierarchical paired-bootstrap intervals exist only for six preselected all-user winner-runner contrasts, with no multiplicity correction and no intervals for capped-versus-all-user level differences.",
+      "closure_gate": "Predeclare edge-specific uncertainty and multiplicity handling for the next prospective ledger."
+    },
+    {
+      "id": "L-METHOD-VALIDATION",
+      "severity": "CRITICAL",
+      "statement": "The schema and validator demonstrate internal formalization, but no independent team, framework, or prospective study has yet validated the ledger as a general method.",
+      "closure_gate": "Treat the method claim as PENDING until prospective and independent validation evidence exists."
+    }
+  ]
+}

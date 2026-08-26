@@ -1,0 +1,164 @@
+{
+  "$schema": "../protocol-ledger.schema.json",
+  "schema_version": "0.1.0",
+  "ledger_id": "fixture-valid-minimal",
+  "title": "Valid minimal one-factor ledger fixture",
+  "ledger_status": "DRAFT",
+  "design_mode": "RETROSPECTIVE_MAPPING",
+  "created_at": "2026-08-09",
+  "research_question": "Does changing only the dataset change the observed winner?",
+  "scope": {
+    "primary_metric": "NDCG@20",
+    "comparison_unit": "dataset x split",
+    "unit_of_inference": "bounded fixture",
+    "claim_boundary": "Validator fixture only; no empirical claim."
+  },
+  "evidence_freeze": {
+    "git_snapshot": {
+      "project_root": ".",
+      "branch": "fixture",
+      "head": "0000000",
+      "worktree_note": "Synthetic validator fixture."
+    },
+    "artifacts": [
+      {
+        "id": "E-placeholder",
+        "path": "absent.csv",
+        "role": "TABLE",
+        "sha256": null,
+        "git_state": "ABSENT",
+        "required_for_claims": false,
+        "notes": "Synthetic placeholder."
+      }
+    ]
+  },
+  "dimensions": {
+    "fixed": [
+      {
+        "id": "F-top-k",
+        "label": "Top-K cutoff",
+        "value": 20,
+        "rationale": "Held constant in the fixture."
+      }
+    ],
+    "interventions": [
+      {
+        "id": "I-dataset",
+        "label": "Dataset",
+        "path_prefixes": ["dataset"],
+        "levels": ["A", "B"],
+        "one_factor_rule": "Only canonical paths below dataset may change."
+      }
+    ],
+    "observed": [
+      {
+        "id": "O-winner",
+        "label": "Winner identity",
+        "source_artifact_ids": ["E-placeholder"],
+        "unit": "model label",
+        "role": "PRIMARY"
+      }
+    ]
+  },
+  "protocol_nodes": [
+    {
+      "id": "N-A",
+      "label": "Dataset A",
+      "canonical_protocol": {
+        "dataset": {"name": "A"},
+        "evaluation": {"top_k": 20}
+      },
+      "evidence_artifact_ids": ["E-placeholder"],
+      "assembly_notes": "Synthetic source state."
+    },
+    {
+      "id": "N-B",
+      "label": "Dataset B",
+      "canonical_protocol": {
+        "dataset": {"name": "B"},
+        "evaluation": {"top_k": 20}
+      },
+      "evidence_artifact_ids": ["E-placeholder"],
+      "assembly_notes": "Synthetic target state."
+    }
+  ],
+  "intervention_edges": [
+    {
+      "id": "EDGE-A-B",
+      "source_node": "N-A",
+      "target_node": "N-B",
+      "changed_factor_id": "I-dataset",
+      "declared_changed_paths": ["dataset.name"],
+      "comparison_unit": "dataset x split",
+      "seed_pairing": "EXACT",
+      "user_pairing": "NOT_APPLICABLE",
+      "evidence_artifact_ids": ["E-placeholder"],
+      "validity": "VALID",
+      "notes": "Only the dataset path changes."
+    }
+  ],
+  "decision_policy": {
+    "primary_metric": "NDCG@20",
+    "aggregation": "Mean across paired seeds.",
+    "tie_policy": {
+      "score_order": "DESCENDING",
+      "secondary_key": "item identifier ascending",
+      "sort_stability": "STABLE"
+    },
+    "winner_rule": {
+      "rule": "Compare the highest aggregate primary-metric model labels.",
+      "requires_uncertainty": false
+    },
+    "level_rule": {
+      "rule": "Use a prospectively locked tolerance before classifying level stability.",
+      "tolerance_policy": {
+        "status": "PENDING_PROSPECTIVE_LOCK",
+        "scale": "NONE",
+        "threshold": null,
+        "justification": null,
+        "locked_at": null
+      }
+    },
+    "uncertainty_policy": {
+      "status": "PENDING",
+      "method": "Not applicable to the synthetic fixture.",
+      "confidence_level": null,
+      "repetitions": null,
+      "multiplicity": "None"
+    },
+    "classification_precedence": [
+      "INVALID_COMPARISON",
+      "INCONCLUSIVE",
+      "WINNER_CHANGE",
+      "LEVEL_CHANGE",
+      "STABLE"
+    ]
+  },
+  "outcomes": [
+    {
+      "id": "OUT-A-B",
+      "edge_id": "EDGE-A-B",
+      "scope_label": "Synthetic split",
+      "classification": "WINNER_CHANGE",
+      "from_winner": "model-a",
+      "to_winner": "model-b",
+      "observed_signals": ["WINNER_CHANGED"],
+      "evidence_artifact_ids": ["E-placeholder"],
+      "confidence_status": "RETROSPECTIVE_DESCRIPTIVE",
+      "reason": "The two synthetic aggregate winners differ."
+    }
+  ],
+  "provenance": {
+    "claims": [],
+    "lineage_edges": [],
+    "known_conflicts": []
+  },
+  "limitations": [
+    {
+      "id": "L-fixture",
+      "severity": "MINOR",
+      "statement": "This fixture contains no empirical evidence.",
+      "closure_gate": "Not applicable"
+    }
+  ]
+}

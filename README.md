@@ -1,17 +1,17 @@
 # Fixed-Protocol Recommender Evaluation Ledger
 
-This repository contains the code, fixed configurations, aggregate result tables, and data-acquisition instructions for the manuscript *Dimension-Specific Sensitivity of Offline Recommender Baseline Rankings: A Fixed-Protocol Ledger Study*.
+This manifest-locked release candidate contains the code, fixed configurations, aggregate result tables, ledger validator, and data-acquisition instructions for the associated PeerJ Computer Science manuscript.
 
 The study uses four local baselines (Popularity, ItemKNN, BPR-MF, and LightGCN), three split protocols, three seeds, train-catalog full ranking, and fixed tie handling. It evaluates two capped primary samples and one supplementary Amazon category. The reported conclusions are conditional on these samples, configurations, implementations, and local CPU environment.
 
 ## Release status
 
-- Built from source project commit `528631c` on 2026-07-15.
-- Public repository: <https://github.com/manila-yinsuo/fixed-protocol-recommender-ledger>
-- Fixed release: <https://github.com/manila-yinsuo/fixed-protocol-recommender-ledger/releases/tag/v0.1.0>
+- Prepared for the proposed `v0.2.0` release from local source lock `f68c0dbc8da58fbedcbda178e5a4e8049b63b746`; no public `v0.2.0` tag, Zenodo record, or DOI existed at the 2026-08-24 audit cutoff.
+- It starts from the already published `v0.1.0` material and adds the PeerJ manuscript's ledger, schema, validator, and validator fixtures.
+- Public repository target: <https://github.com/manila-yinsuo/fixed-protocol-recommender-ledger>
 - No raw dataset or per-user result file is included.
 - Source code is provided under the MIT License. Dataset and dependency terms remain separate; see `DATA.md`.
-- See `RELEASE-AUDIT.md` for the current publication-readiness verdict.
+- See `SOURCE-SNAPSHOT.md`, `REPRODUCIBILITY-NOTES.md`, and `RELEASE-AUDIT.md` before publishing.
 
 ## Contents
 
@@ -20,6 +20,7 @@ The study uses four local baselines (Popularity, ItemKNN, BPR-MF, and LightGCN),
 - `scripts/`: experiment, summary, sensitivity, uncertainty, and popularity-regime entry points.
 - `tests/self_check.py`: synthetic-data checks that require no external dataset.
 - `results/tables/`: aggregate CSV and Markdown tables used to audit the reported results.
+- `ledger/`: the frozen current-study ledger, schema, standard-library validator, and passing/failing fixtures.
 - `DATA.md`: source URLs, expected paths, hashes, and redistribution boundaries.
 
 ## Environment
@@ -42,6 +43,8 @@ python tests/self_check.py
 python scripts/popularity_regime_analysis.py --self-check-only
 python scripts/training_budget_sensitivity.py --self-check-only
 python scripts/all_user_uncertainty_analysis.py --self-check-only
+python ledger/validate_protocol_ledger.py --self-check
+python ledger/validate_protocol_ledger.py ledger/current-study-ledger.example.json --project-root .
 ```
 
 ## Prepare data
@@ -91,3 +94,6 @@ The checked-in `results/tables/*.csv` files are machine-readable references. The
 - The bootstrap intervals are descriptive and conditional, with three seed clusters.
 - Runtime values are local CPU wall-clock measurements and are not hardware-independent benchmarks.
 - The popularity-regime analysis rules out one aggregate-concentration explanation within the tested samples; it does not identify a causal mechanism.
+- The ledger is a retrospective mapping and does not establish prospective validation, causal-effect estimation, framework parity, or universal model ordering.
+- C2/C3 local--RecBole diagnostic artifacts are not present and are not part of this public reproducibility claim.
+- Publish only the payload locked by `MANIFEST.sha256`; verify the target GitHub release tree before allowing Zenodo to archive it.
